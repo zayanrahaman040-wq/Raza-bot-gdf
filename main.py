@@ -11,7 +11,6 @@ if not TOKEN:
     exit()
 
 intents = discord.Intents.default()
-intents.members = True
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 # ===== DATABASE ORE =====
@@ -225,7 +224,7 @@ class PannelloView(discord.ui.View):
 @bot.tree.command(name="setup", description="Manda il pannello servizio GDF")
 async def setup(interaction: discord.Interaction):
     embed = discord.Embed(
-        title="🟢 GUARDIA DI FINANZA - ZAYANMINE",
+        title="🟢 GUARDIA DI FINANZA",
         description="Clicca il tuo reparto per entrare in servizio!\n\n🟢 **GDF** - Guardia di Finanza\n🕵️ **GICO** - Gruppo Investigazione Criminalità Organizzata\n🎯 **GIS** - Gruppo Intervento Speciale",
         color=0x00FF00
     )
@@ -259,6 +258,6 @@ async def ore_mie(interaction: discord.Interaction):
 @bot.event
 async def on_ready():
     await bot.tree.sync()
-    print(f"✅ Bot online come {bot.user} - ZAYANMINE GDF")
+    print(f"✅ Bot online come {bot.user} - GDF")
 
 bot.run(TOKEN)
