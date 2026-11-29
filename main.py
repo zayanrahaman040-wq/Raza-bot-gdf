@@ -203,7 +203,7 @@ class PausaView(discord.ui.View):
             ephemeral=True
         )
 
-# ===== PANNELLO GDF - 3 BOTTONI =====
+# ===== PANNELLO GDF - 2 BOTTONI - GIS TOLTO =====
 class PannelloView(discord.ui.View):
     def __init__(self):
         super().__init__(timeout=None)
@@ -216,16 +216,12 @@ class PannelloView(discord.ui.View):
     async def gico(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.send_modal(ForumModal("GICO"))
 
-    @discord.ui.button(label="GIS", style=discord.ButtonStyle.red, emoji="🎯")
-    async def gis(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await interaction.response.send_modal(ForumModal("GIS"))
-
 # ===== COMANDI =====
 @bot.tree.command(name="setup", description="Manda il pannello servizio GDF")
 async def setup(interaction: discord.Interaction):
     embed = discord.Embed(
         title="🟢 GUARDIA DI FINANZA",
-        description="Clicca il tuo reparto per entrare in servizio!\n\n🟢 **GDF** - Guardia di Finanza\n🕵️ **GICO** - Gruppo Investigazione Criminalità Organizzata\n🎯 **GIS** - Gruppo Intervento Speciale",
+        description="Clicca il tuo reparto per entrare in servizio!\n\n🟢 **GDF** - Guardia di Finanza\n🕵️ **GICO** - Gruppo Investigazione Criminalità Organizzata",
         color=0x00FF00
     )
     await interaction.response.send_message(embed=embed, view=PannelloView())
