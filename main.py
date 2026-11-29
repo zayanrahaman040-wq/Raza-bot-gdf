@@ -213,7 +213,7 @@ class PannelloView(discord.ui.View):
     async def gdf(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.send_modal(ForumModal("GDF"))
 
-    @discord.ui.button(label="GICO", style=discord.ButtonStyle.dark, emoji="🕵️")
+    @discord.ui.button(label="GICO", style=discord.ButtonStyle.secondary, emoji="🕵️")
     async def gico(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.send_modal(ForumModal("GICO"))
 
